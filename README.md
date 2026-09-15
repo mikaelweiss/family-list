@@ -48,7 +48,7 @@ Loading is a spinner. If there's nothing stored yet you get a "No People" view t
 
 ### A response that isn't what I expected
 
-Decoding is strict. A missing field or a `relationship` value I don't know about fails the whole response, and that turns into one error the user can retry. I'd rather do that than end up with half a row.
+Decoding is currently strict. If a field is missing or a value isn't one the app knows, the whole response is rejected, nothing on the device changes, and the user gets an error they can retry. Cached data always survives a bad response. That's too blunt: one bad row shouldn't take out the other fifteen. I ran out of time to fix this. For this specific case, even if most fields were missing, then you could still display a lot of data. I'd ideally like to handle that correctly.
 
 ### Sorting and display
 
@@ -88,6 +88,7 @@ None. The dev tools (xcodegen, swiftlint, swiftformat, xcbeautify) are optional 
 - Search only matches given name and surname, and it's in memory.
 - Refresh downloads all sixteen portraits up front. Fine for sixteen, wrong at scale.
 - First launch with no network shows the empty state and an alert, and there's nothing else to do until you're online.
+- One bad row rejects the whole response. With more time I'd decode rows independently, keep the ones that work, store an unknown `relationship` as the raw string, and only prune the local list against a complete response. I'd also add better resilience for malformed or unexpected data. There's still a lot you can display in the UI with missing or incorrect data.
 
 ## What I'd do with another day
 
