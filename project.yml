@@ -1,0 +1,48 @@
+name: FamilyList
+
+options:
+  bundleIdPrefix: org.weisssolutions
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    GENERATE_INFOPLIST_FILE: YES
+
+targets:
+  FamilyList:
+    type: application
+    platform: iOS
+    sources:
+      - FamilyList
+    settings:
+      base:
+        DEVELOPMENT_ASSET_PATHS: '"FamilyList/Preview Content"'
+        INFOPLIST_KEY_CFBundleDisplayName: Family List
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+
+  FamilyListTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - FamilyListTests
+    dependencies:
+      - target: FamilyList
+    settings:
+      base:
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+schemes:
+  FamilyList:
+    build:
+      targets:
+        FamilyList: all
+    test:
+      gatherCoverageData: true
+      targets:
+        - FamilyListTests

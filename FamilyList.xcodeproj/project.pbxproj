@@ -1,0 +1,293 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		82F6F6B46CF52DF5B46ADFB1 /* person.json in Resources */ = {isa = PBXBuildFile; fileRef = 161F72FE05F9CE3103A817DE /* person.json */; };
+		87E236CAC7022E86A79FDA25 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B013C851E50620A91016C15F /* Assets.xcassets */; };
+		8B7C801553D917125222E911 /* FamilyListApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A0614021C6A1BAC030322A8 /* FamilyListApp.swift */; };
+		EA9A9A5D381D65901234F66C /* persons.json in Resources */ = {isa = PBXBuildFile; fileRef = EBBA602575F56CB2472EFB1F /* persons.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1BAD2939021E9407B03413F0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F6CE3F2EA1408EA1AD223517 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C4EF786E9B534C2F90B925D5;
+			remoteInfo = FamilyList;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		161F72FE05F9CE3103A817DE /* person.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = person.json; sourceTree = "<group>"; };
+		344723FEC9E77EC0F4EE7D89 /* FamilyListTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FamilyListTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		51A111352E4E7A48DB83FA1B /* FamilyList.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FamilyList.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8A0614021C6A1BAC030322A8 /* FamilyListApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyListApp.swift; sourceTree = "<group>"; };
+		B013C851E50620A91016C15F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		EBBA602575F56CB2472EFB1F /* persons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = persons.json; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		4859168E6F18AFED18509C57 /* Fixtures */ = {
+			isa = PBXGroup;
+			children = (
+				161F72FE05F9CE3103A817DE /* person.json */,
+				EBBA602575F56CB2472EFB1F /* persons.json */,
+			);
+			path = Fixtures;
+			sourceTree = "<group>";
+		};
+		5F875046CA3D2124CCE72059 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				51A111352E4E7A48DB83FA1B /* FamilyList.app */,
+				344723FEC9E77EC0F4EE7D89 /* FamilyListTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8615AABA9910489C4FCD0529 /* FamilyListTests */ = {
+			isa = PBXGroup;
+			children = (
+				4859168E6F18AFED18509C57 /* Fixtures */,
+			);
+			path = FamilyListTests;
+			sourceTree = "<group>";
+		};
+		AFF76E92ED9C95CF5C0F86D2 = {
+			isa = PBXGroup;
+			children = (
+				E8501D56CE7FE8A03373316F /* FamilyList */,
+				8615AABA9910489C4FCD0529 /* FamilyListTests */,
+				5F875046CA3D2124CCE72059 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E8501D56CE7FE8A03373316F /* FamilyList */ = {
+			isa = PBXGroup;
+			children = (
+				B013C851E50620A91016C15F /* Assets.xcassets */,
+				8A0614021C6A1BAC030322A8 /* FamilyListApp.swift */,
+			);
+			path = FamilyList;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1D22390CB26AC464499E28DC /* FamilyListTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B227EE88BB21E566772BB005 /* Build configuration list for PBXNativeTarget "FamilyListTests" */;
+			buildPhases = (
+				334A4938926495461E9109B3 /* Sources */,
+				DDE4C28E9552BE67069159FD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4B3D2E1DE1D132CD7AFD744D /* PBXTargetDependency */,
+			);
+			name = FamilyListTests;
+			packageProductDependencies = (
+			);
+			productName = FamilyListTests;
+			productReference = 344723FEC9E77EC0F4EE7D89 /* FamilyListTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C4EF786E9B534C2F90B925D5 /* FamilyList */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 55F61AD4F1F195C1909E812D /* Build configuration list for PBXNativeTarget "FamilyList" */;
+			buildPhases = (
+				15D6337EE8C4C9B00E83A2AA /* Sources */,
+				07900F91EE39EDA4E8034EB2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FamilyList;
+			packageProductDependencies = (
+			);
+			productName = FamilyList;
+			productReference = 51A111352E4E7A48DB83FA1B /* FamilyList.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F6CE3F2EA1408EA1AD223517 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+			};
+			buildConfigurationList = 46BF8AE45006F50170EB8AD7 /* Build configuration list for PBXProject "FamilyList" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = AFF76E92ED9C95CF5C0F86D2;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C4EF786E9B534C2F90B925D5 /* FamilyList */,
+				1D22390CB26AC464499E28DC /* FamilyListTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		07900F91EE39EDA4E8034EB2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				87E236CAC7022E86A79FDA25 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DDE4C28E9552BE67069159FD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				82F6F6B46CF52DF5B46ADFB1 /* person.json in Resources */,
+				EA9A9A5D381D65901234F66C /* persons.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		15D6337EE8C4C9B00E83A2AA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8B7C801553D917125222E911 /* FamilyListApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		334A4938926495461E9109B3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4B3D2E1DE1D132CD7AFD744D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C4EF786E9B534C2F90B925D5 /* FamilyList */;
+			targetProxy = 1BAD2939021E9407B03413F0 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0B5972758DB84C3674BA3149 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.weisssolutions.FamilyListTests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FamilyList.app/FamilyList";
+			};
+			name = Debug;
+		};
+		1F8B319AA8C4D2450783076E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		2A74842D5A23923242787AF2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.weisssolutions.FamilyListTests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FamilyList.app/FamilyList";
+			};
+			name = Release;
+		};
+		385F78FE0E54208CE0E91701 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		989FF25E5F2478114F89ABEB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEVELOPMENT_ASSET_PATHS = "\"FamilyList/Preview Content\"";
+				INFOPLIST_KEY_CFBundleDisplayName = "Family List";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				PRODUCT_BUNDLE_IDENTIFIER = org.weisssolutions.FamilyList;
+			};
+			name = Debug;
+		};
+		C8B6D3D41FB8FAC33CC31CE1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEVELOPMENT_ASSET_PATHS = "\"FamilyList/Preview Content\"";
+				INFOPLIST_KEY_CFBundleDisplayName = "Family List";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				PRODUCT_BUNDLE_IDENTIFIER = org.weisssolutions.FamilyList;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		46BF8AE45006F50170EB8AD7 /* Build configuration list for PBXProject "FamilyList" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1F8B319AA8C4D2450783076E /* Debug */,
+				385F78FE0E54208CE0E91701 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		55F61AD4F1F195C1909E812D /* Build configuration list for PBXNativeTarget "FamilyList" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				989FF25E5F2478114F89ABEB /* Debug */,
+				C8B6D3D41FB8FAC33CC31CE1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B227EE88BB21E566772BB005 /* Build configuration list for PBXNativeTarget "FamilyListTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0B5972758DB84C3674BA3149 /* Debug */,
+				2A74842D5A23923242787AF2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F6CE3F2EA1408EA1AD223517 /* Project object */;
+}
