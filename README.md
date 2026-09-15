@@ -15,6 +15,7 @@ Run from the terminal using xcbuild
 - iOS 18 in case someone running the code is using an older phone.
 - I used xcodegen to generate the project. This helps in a lot of ways. You can review the yaml, less merge conflicts, the folder tree is the truth, agents and scripts can add files safely, settings are explicit and searchable, and it also helps with reproducibility. There are some cons as well (need xcodegen, two source of truth, extra work every once in a while), but the pros outweigh the cons.
 - @../family-list/docs/adr/0005-refresh-replaces-the-list.md . Given the fixed list, I chose to leave out cursors, watermarks, and pending deletions. Also no incremental sync or local edits. I would implement all of that if I were dealing with normal CRUD.
+- AppError currently covers every area of code. In the future, each area of code would get it's own Error type.
 
 ## Known gaps
 
