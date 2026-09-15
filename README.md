@@ -99,6 +99,7 @@ None. The dev tools (xcodegen, swiftlint, swiftformat, xcbeautify) are optional 
 - Spend more time verifying tests are focused and helpful
 - Personal preference: Given: Click Person A, Click Relative (Person B), Click Person A; Current: Navigate forward to Person A; My preference: Navigate back to Person A instead of adding to the stack.
 - Organize Applications folder better
+- Fix github CI. It currently fails.
 
 ## Roughly how long I spent
 
