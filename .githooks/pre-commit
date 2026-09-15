@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Enforces swiftformat, swiftlint, and the no em dash rule on staged files.
+set -euo pipefail
+
+root=$(git rev-parse --show-toplevel)
+emdash=$(printf '\xe2\x80\x94')
+
+check_em_dash() {
+  local offenders=""
+  local file
+  while IFS= read -r file; do
+    [ -n "$file" ] || continue
+    if git diff --cached -- "$file" | grep -q "^+.*$emdash"; then
+      offenders="$offenders $file"
+    fi
+  done < <(git diff --cached --name-only --diff-filter=ACM)
+  if [ -n "$offenders" ]; then
+    echo "pre-commit: em dash found in:$offenders"
+    exit 1
+  fi
+}
+
+staged=$(git diff --cached --name-only --diff-filter=ACM -- '*.swift')
+if [ -z "$staged" ]; then
+  check_em_dash
+  exit 0
+fi
+
+for tool in swiftformat swiftlint; do
+  command -v "$tool" >/dev/null || { echo "pre-commit: $tool not on PATH, run scripts/setup.sh"; exit 1; }
+done
+
+printf '%s\n' "$staged" | tr '\n' '\0' | xargs -0 swiftformat --lint \
+  || { echo "pre-commit: swiftformat reported problems"; exit 1; }
+printf '%s\n' "$staged" | tr '\n' '\0' | xargs -0 swiftlint lint --strict --config "$root/.swiftlint.yml" \
+  || { echo "pre-commit: swiftlint reported problems"; exit 1; }
+check_em_dash

@@ -39,6 +39,10 @@ Three folders under `FamilyList/`:
 
 ## Commands
 
+`scripts/setup.sh` is the one command setup. It installs nothing: it checks that xcodegen, swiftformat, swiftlint, and xcbeautify are on PATH, generates the Xcode project, and points git at `.githooks`.
+
+The pre-commit hook runs swiftformat, swiftlint, and an em dash check on staged files. CI runs those same checks plus the tests on every push to `main` and every pull request.
+
 `FamilyList.xcodeproj` is generated from `project.yml` with `xcodegen generate`, and the generated project is committed. Regenerate it after changing `project.yml` or adding files.
 
 `set -o pipefail` + `xcbeautify` are required. Without them xcodebuild can hang on output buffering.
