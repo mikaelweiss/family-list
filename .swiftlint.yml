@@ -15,7 +15,6 @@ excluded:
 # Rules to disable
 disabled_rules:
   - trailing_whitespace # Handled by swiftformat
-  - line_length # We'll use a custom configuration
 
 # Rules to enable (opt-in rules)
 opt_in_rules:
@@ -105,9 +104,16 @@ nesting:
   type_level:
     warning: 3
     error: 5
-  statement_level:
-    warning: 5
-    error: 10
+
+file_header:
+  required_pattern: |
+                    \/\/
+                    \/\/  SWIFTLINT_CURRENT_FILENAME
+                    \/\/  FamilyList
+                    \/\/
+                    \/\/  Created by .+? on \d{1,2}\/\d{1,2}\/\d{2}\.
+                    \/\/  Copyright © \d{4} Mikael Weiss\. All rights reserved\.
+                    \/\/
 
 identifier_name:
   min_length:
