@@ -25,5 +25,6 @@ Run from the terminal using xcbuild
 ## What I'd do with another day
 
 - @../family-list/FamilyList/FamilyListApp.swift I usually use singletons allowing me to init the ViewModel inside the view. I decided here to not use singletons, which requires I pass in the ViewModel upstream. I think this could be improved with more time. With another day I'd think more about how I could implement the ViewModel in a way that doesn't require upstream injection. Just for simplicity's sake.
+- Make the UI prettier
 
 ## Roughly how long I spent
