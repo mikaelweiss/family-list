@@ -108,6 +108,9 @@ nesting:
 number_separator:
   minimum_length: 5
 
+trailing_comma:
+  mandatory_comma: true
+
 file_header:
   required_pattern: |
                     \/\/

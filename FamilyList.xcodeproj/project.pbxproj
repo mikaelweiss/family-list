@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		071A14AE854BC2112BB57ADB /* PersonListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFC1582356DCC3FD572B4DD1 /* PersonListViewModel.swift */; };
 		1B8ADF6CC6EABFE2A38FA371 /* PersonFixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E6F21213AF160454B278813 /* PersonFixtures.swift */; };
 		1FFE0CEB229F58F32435B5C0 /* AppError.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC2D415CEF986248F23CA191 /* AppError.swift */; };
 		25337755B99734B752FC9718 /* PersonStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8194FE98ED3EE3B49E5AE88 /* PersonStoreTests.swift */; };
@@ -18,6 +19,7 @@
 		7AE01B65EA7EB9E7C6CC28C1 /* PersonAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D75FE86F50CEDEBE6F2AFEA /* PersonAPI.swift */; };
 		82F6F6B46CF52DF5B46ADFB1 /* person.json in Resources */ = {isa = PBXBuildFile; fileRef = 161F72FE05F9CE3103A817DE /* person.json */; };
 		87E236CAC7022E86A79FDA25 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B013C851E50620A91016C15F /* Assets.xcassets */; };
+		8B37613EF26559CF860F44E1 /* PersonListViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D1C22F44D62370D4379CA8 /* PersonListViewModelTests.swift */; };
 		8B7C801553D917125222E911 /* FamilyListApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A0614021C6A1BAC030322A8 /* FamilyListApp.swift */; };
 		D01D7A484BE43FCFFA93A798 /* Person.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC2C3B029EC3011238F2DB31 /* Person.swift */; };
 		D58CE9113D4A4BF72166B51E /* Fixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED1328AE7CE09FAABD456F30 /* Fixtures.swift */; };
@@ -41,6 +43,7 @@
 /* Begin PBXFileReference section */
 		161F72FE05F9CE3103A817DE /* person.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = person.json; sourceTree = "<group>"; };
 		344723FEC9E77EC0F4EE7D89 /* FamilyListTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FamilyListTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		48D1C22F44D62370D4379CA8 /* PersonListViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonListViewModelTests.swift; sourceTree = "<group>"; };
 		51A111352E4E7A48DB83FA1B /* FamilyList.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FamilyList.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		58CA982C23288BF15A5DAEAE /* PersonRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonRecord.swift; sourceTree = "<group>"; };
 		7E6F21213AF160454B278813 /* PersonFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonFixtures.swift; sourceTree = "<group>"; };
@@ -59,10 +62,19 @@
 		E3A7A86C6D73D26A7E101A00 /* PersonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonTests.swift; sourceTree = "<group>"; };
 		EBBA602575F56CB2472EFB1F /* persons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = persons.json; sourceTree = "<group>"; };
 		ED1328AE7CE09FAABD456F30 /* Fixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fixtures.swift; sourceTree = "<group>"; };
+		EFC1582356DCC3FD572B4DD1 /* PersonListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonListViewModel.swift; sourceTree = "<group>"; };
 		FC2D415CEF986248F23CA191 /* AppError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppError.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		2043A4B1F7925D79D3A54853 /* PersonList */ = {
+			isa = PBXGroup;
+			children = (
+				EFC1582356DCC3FD572B4DD1 /* PersonListViewModel.swift */,
+			);
+			path = PersonList;
+			sourceTree = "<group>";
+		};
 		3A3E1461C5A8A5FCAA82F74B /* Domain */ = {
 			isa = PBXGroup;
 			children = (
@@ -80,6 +92,14 @@
 				EBBA602575F56CB2472EFB1F /* persons.json */,
 			);
 			path = Fixtures;
+			sourceTree = "<group>";
+		};
+		5F4A57B1B7A8D6358B083434 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				48D1C22F44D62370D4379CA8 /* PersonListViewModelTests.swift */,
+			);
+			path = Presentation;
 			sourceTree = "<group>";
 		};
 		5F875046CA3D2124CCE72059 /* Products */ = {
@@ -114,6 +134,7 @@
 				3A3E1461C5A8A5FCAA82F74B /* Domain */,
 				4859168E6F18AFED18509C57 /* Fixtures */,
 				6CAD550997AC6E01C23B92AC /* Mocks */,
+				5F4A57B1B7A8D6358B083434 /* Presentation */,
 			);
 			path = FamilyListTests;
 			sourceTree = "<group>";
@@ -138,6 +159,14 @@
 			path = Application;
 			sourceTree = "<group>";
 		};
+		C1B25B93D8342AB0DB19E759 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				2043A4B1F7925D79D3A54853 /* PersonList */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
 		E18AE883A9A4CB7BF36495C7 /* Application */ = {
 			isa = PBXGroup;
 			children = (
@@ -158,6 +187,7 @@
 				8A0614021C6A1BAC030322A8 /* FamilyListApp.swift */,
 				E18AE883A9A4CB7BF36495C7 /* Application */,
 				642D241CD47F9E29E3A02258 /* Domain */,
+				C1B25B93D8342AB0DB19E759 /* Presentation */,
 			);
 			path = FamilyList;
 			sourceTree = "<group>";
@@ -261,6 +291,7 @@
 				DD822105FA876B32A45DDDF9 /* Log.swift in Sources */,
 				D01D7A484BE43FCFFA93A798 /* Person.swift in Sources */,
 				7AE01B65EA7EB9E7C6CC28C1 /* PersonAPI.swift in Sources */,
+				071A14AE854BC2112BB57ADB /* PersonListViewModel.swift in Sources */,
 				D6B1B267E19ED839BC375142 /* PersonRecord.swift in Sources */,
 				259E5DEDFFD910A357C9A205 /* PersonStore.swift in Sources */,
 				60B0C7027A4DF303F0F11D37 /* PortraitStore.swift in Sources */,
@@ -275,6 +306,7 @@
 				38064D3BF92D376AAA39EA4E /* MockPersonAPI.swift in Sources */,
 				F52A6A9A854AFCD506559246 /* PersonAPIClientTests.swift in Sources */,
 				1B8ADF6CC6EABFE2A38FA371 /* PersonFixtures.swift in Sources */,
+				8B37613EF26559CF860F44E1 /* PersonListViewModelTests.swift in Sources */,
 				3D3C63B561ECA40205B5BC19 /* PersonRecordTests.swift in Sources */,
 				25337755B99734B752FC9718 /* PersonStoreTests.swift in Sources */,
 				780EBFC23F91BE71D9F204D7 /* PersonTests.swift in Sources */,

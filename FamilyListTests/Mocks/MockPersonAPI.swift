@@ -11,23 +11,23 @@ import Foundation
 
 final class MockPersonAPI: PersonAPI, @unchecked Sendable {
     private let lock = NSLock()
-    private var storedPersonsResult: Result<PersonListResponse, Error> = .failure(AppError.network(statusCode: nil))
-    private var storedPortraitResults = [String: Result<Data, Error>]()
-    private var storedPortraitResult: Result<Data, Error> = .success(Data())
+    private var storedPersonsResult: Result<PersonListResponse, AppError> = .failure(.network(statusCode: nil))
+    private var storedPortraitResults = [String: Result<Data, AppError>]()
+    private var storedPortraitResult: Result<Data, AppError> = .success(Data())
     private var storedFetchPersonsCallCount = 0
     private var storedFetchedPortraitPaths = [String]()
 
-    var personsResult: Result<PersonListResponse, Error> {
+    var personsResult: Result<PersonListResponse, AppError> {
         get { lock.withLock { storedPersonsResult } }
         set { lock.withLock { storedPersonsResult = newValue } }
     }
 
-    var portraitResults: [String: Result<Data, Error>] {
+    var portraitResults: [String: Result<Data, AppError>] {
         get { lock.withLock { storedPortraitResults } }
         set { lock.withLock { storedPortraitResults = newValue } }
     }
 
-    var portraitResult: Result<Data, Error> {
+    var portraitResult: Result<Data, AppError> {
         get { lock.withLock { storedPortraitResult } }
         set { lock.withLock { storedPortraitResult = newValue } }
     }
@@ -46,7 +46,7 @@ final class MockPersonAPI: PersonAPI, @unchecked Sendable {
         return mock
     }
 
-    func fetchPersons() async throws -> PersonListResponse {
+    func fetchPersons() async throws(AppError) -> PersonListResponse {
         let result = lock.withLock {
             storedFetchPersonsCallCount += 1
             return storedPersonsResult
@@ -54,7 +54,7 @@ final class MockPersonAPI: PersonAPI, @unchecked Sendable {
         return try result.get()
     }
 
-    func fetchPortrait(path: String) async throws -> Data {
+    func fetchPortrait(path: String) async throws(AppError) -> Data {
         let result = lock.withLock {
             storedFetchedPortraitPaths.append(path)
             return storedPortraitResults[path] ?? storedPortraitResult

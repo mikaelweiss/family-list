@@ -9,8 +9,8 @@
 import Foundation
 
 protocol PersonAPI: Sendable {
-    func fetchPersons() async throws -> PersonListResponse
-    func fetchPortrait(path: String) async throws -> Data
+    func fetchPersons() async throws(AppError) -> PersonListResponse
+    func fetchPortrait(path: String) async throws(AppError) -> Data
 }
 
 struct PersonAPIClient: PersonAPI {
@@ -35,7 +35,7 @@ struct PersonAPIClient: PersonAPI {
         self.transport = transport
     }
 
-    func fetchPersons() async throws -> PersonListResponse {
+    func fetchPersons() async throws(AppError) -> PersonListResponse {
         let url = baseURL.appending(path: "persons.json")
         let data = try await load(from: url)
         do {
@@ -46,11 +46,11 @@ struct PersonAPIClient: PersonAPI {
         }
     }
 
-    func fetchPortrait(path: String) async throws -> Data {
+    func fetchPortrait(path: String) async throws(AppError) -> Data {
         try await load(from: baseURL.appending(path: path))
     }
 
-    private func load(from url: URL) async throws -> Data {
+    private func load(from url: URL) async throws(AppError) -> Data {
         let data: Data
         let response: URLResponse
         do {

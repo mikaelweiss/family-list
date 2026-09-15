@@ -22,15 +22,21 @@ actor PersonStore {
         self.portraits = portraits
     }
 
-    func refresh() async throws {
+    func refresh() async throws(AppError) {
         let response = try await api.fetchPersons()
         let deletedIDs = try replaceStoredPersons(with: response.persons)
         await downloadMissingPortraits(for: response.persons)
         await removePortraits(for: deletedIDs)
     }
 
-    private func replaceStoredPersons(with records: [PersonRecord]) throws -> [String] {
-        let stored = try modelContext.fetch(FetchDescriptor<Person>())
+    private func replaceStoredPersons(with records: [PersonRecord]) throws(AppError) -> [String] {
+        let stored: [Person]
+        do {
+            stored = try modelContext.fetch(FetchDescriptor<Person>())
+        } catch {
+            Log.storage.error("Fetching the stored family list failed: \(error.localizedDescription)")
+            throw AppError.storage
+        }
         var absent = Dictionary(stored.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         var inserted = 0
         var updated = 0
