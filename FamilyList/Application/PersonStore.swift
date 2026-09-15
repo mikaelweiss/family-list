@@ -31,6 +31,32 @@ actor PersonStore: ModelActor {
         await removePortraits(for: deletedIDs)
     }
 
+    func loadProfile(id: String) async throws(AppError) {
+        let profile = try await api.fetchProfile(id: id)
+        let stored: Person?
+        do {
+            var descriptor = FetchDescriptor<Person>(predicate: #Predicate<Person> { $0.id == id })
+            descriptor.fetchLimit = 1
+            stored = try modelContext.fetch(descriptor).first
+        } catch {
+            Log.storage.error("Fetching the stored person \(id) failed: \(error.localizedDescription)")
+            throw AppError.storage
+        }
+        if let person = stored {
+            profile.apply(to: person)
+        } else {
+            modelContext.insert(Person(profile: profile))
+        }
+        do {
+            try modelContext.save()
+        } catch {
+            Log.storage.error("Saving the profile for \(id) failed: \(error.localizedDescription)")
+            throw AppError.storage
+        }
+        Log.storage.info("Loaded the profile for \(id)")
+        await downloadPortraitIfMissing(id: id, path: profile.summary.portraitUrl)
+    }
+
     private func replaceStoredPersons(with records: [PersonRecord]) throws(AppError) -> [String] {
         let stored: [Person]
         do {
@@ -65,23 +91,25 @@ actor PersonStore: ModelActor {
     }
 
     private func downloadMissingPortraits(for records: [PersonRecord]) async {
-        let api = api
-        let portraits = portraits
         await withTaskGroup(of: Void.self) { group in
             for record in records {
-                // Only a missing portrait is fetched: a portrait changed on the server is not a case this app handles.
-                guard await portraits.data(for: record.id) == nil else { continue }
                 let id = record.id
                 let path = record.portraitUrl
                 group.addTask {
-                    do {
-                        let data = try await api.fetchPortrait(path: path)
-                        try await portraits.store(data, for: id)
-                    } catch {
-                        Log.storage.error("Downloading portrait \(id) failed: \(error.localizedDescription)")
-                    }
+                    await self.downloadPortraitIfMissing(id: id, path: path)
                 }
             }
+        }
+    }
+
+    private func downloadPortraitIfMissing(id: String, path: String) async {
+        // Only a missing portrait is fetched: a portrait changed on the server is not a case this app handles.
+        guard await portraits.data(for: id) == nil else { return }
+        do {
+            let data = try await api.fetchPortrait(path: path)
+            try await portraits.store(data, for: id)
+        } catch {
+            Log.storage.error("Downloading portrait \(id) failed: \(error.localizedDescription)")
         }
     }
 

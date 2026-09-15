@@ -21,10 +21,34 @@ struct PersonStoreTests {
         let store: PersonStore
     }
 
+    private struct StoredProfile {
+        let hasProfile: Bool
+        let occupation: String?
+        let biography: String?
+        let relatives: [Relative]
+        let sources: [Source]
+    }
+
     private let portrait = Data([0xFF, 0xD8, 0xFF, 0xE0])
 
     private func fixtureResponse() throws -> PersonListResponse {
         try JSONDecoder().decode(PersonListResponse.self, from: Fixtures.data(named: "persons"))
+    }
+
+    private func fixtureProfile() throws -> PersonProfileRecord {
+        try JSONDecoder().decode(PersonProfileRecord.self, from: Fixtures.data(named: "person"))
+    }
+
+    private func storedProfile(for id: String, in container: ModelContainer) throws -> StoredProfile? {
+        let people = try ModelContext(container).fetch(FetchDescriptor<Person>())
+        guard let person = people.first(where: { $0.id == id }) else { return nil }
+        return StoredProfile(
+            hasProfile: person.hasProfile,
+            occupation: person.occupation,
+            biography: person.biography,
+            relatives: person.relatives,
+            sources: person.sources
+        )
     }
 
     private func makeHarness(returning response: PersonListResponse) throws -> Harness {
@@ -203,5 +227,93 @@ struct PersonStoreTests {
         try await harness.store.refresh()
 
         #expect(harness.api.fetchedPortraitPaths.count == 16)
+    }
+
+    @Test("Loading a profile fills the profile fields on that row and leaves the count alone")
+    func loadingAProfileFillsTheProfileFieldsOnThatRow() async throws {
+        let fixture = try fixtureResponse()
+        let harness = try makeHarness(returning: fixture)
+        defer { removeDirectory(harness.directory) }
+        let profile = try fixtureProfile()
+        harness.api.profileResults = [profile.summary.id: .success(profile)]
+
+        try await harness.store.refresh()
+        try await harness.store.loadProfile(id: profile.summary.id)
+
+        let stored = try #require(try storedProfile(for: profile.summary.id, in: harness.container))
+        #expect(stored.hasProfile)
+        #expect(stored.occupation == profile.occupation)
+        #expect(stored.biography == profile.biography)
+        #expect(stored.relatives.map(\.id) == profile.relatives.map(\.id))
+        #expect(stored.sources.count == profile.sources.count)
+        #expect(try storedPersons(in: harness.container).count == 16)
+    }
+
+    @Test("A refresh after a profile load leaves the profile fields in place")
+    func aRefreshAfterAProfileLoadKeepsTheProfileFields() async throws {
+        let fixture = try fixtureResponse()
+        let harness = try makeHarness(returning: fixture)
+        defer { removeDirectory(harness.directory) }
+        let profile = try fixtureProfile()
+        harness.api.profileResults = [profile.summary.id: .success(profile)]
+
+        try await harness.store.refresh()
+        try await harness.store.loadProfile(id: profile.summary.id)
+        try await harness.store.refresh()
+
+        let stored = try #require(try storedProfile(for: profile.summary.id, in: harness.container))
+        #expect(stored.hasProfile)
+        #expect(stored.biography == profile.biography)
+        #expect(stored.relatives.count == profile.relatives.count)
+    }
+
+    @Test("Loading a profile for a person the store has never seen inserts that row")
+    func loadingAProfileForAnUnknownPersonInsertsThatRow() async throws {
+        let fixture = try fixtureResponse()
+        let harness = try makeHarness(returning: fixture)
+        defer { removeDirectory(harness.directory) }
+        let profile = try fixtureProfile()
+        harness.api.profileResults = [profile.summary.id: .success(profile)]
+
+        try await harness.store.loadProfile(id: profile.summary.id)
+
+        let stored = try storedPersons(in: harness.container)
+        #expect(stored.count == 1)
+        #expect(stored.first?.id == profile.summary.id)
+        #expect(try storedProfile(for: profile.summary.id, in: harness.container)?.hasProfile == true)
+    }
+
+    @Test("A failing profile fetch rethrows and leaves the stored row without a profile")
+    func aFailingProfileFetchLeavesTheStoredRowUntouched() async throws {
+        let fixture = try fixtureResponse()
+        let harness = try makeHarness(returning: fixture)
+        defer { removeDirectory(harness.directory) }
+        let wanted = try #require(fixture.persons.first)
+        harness.api.profileResults = [wanted.id: .failure(AppError.network(statusCode: 500))]
+
+        try await harness.store.refresh()
+        await #expect(throws: AppError.network(statusCode: 500)) {
+            try await harness.store.loadProfile(id: wanted.id)
+        }
+
+        let stored = try #require(try storedProfile(for: wanted.id, in: harness.container))
+        #expect(!stored.hasProfile)
+        #expect(stored.biography == nil)
+        #expect(try storedPersons(in: harness.container).count == 16)
+    }
+
+    @Test("Loading a profile downloads and stores the portrait for that person")
+    func loadingAProfileStoresThePortrait() async throws {
+        let fixture = try fixtureResponse()
+        let harness = try makeHarness(returning: fixture)
+        defer { removeDirectory(harness.directory) }
+        let profile = try fixtureProfile()
+        harness.api.profileResults = [profile.summary.id: .success(profile)]
+
+        try await harness.store.loadProfile(id: profile.summary.id)
+
+        #expect(harness.api.fetchedProfileIDs == [profile.summary.id])
+        #expect(harness.api.fetchedPortraitPaths == [profile.summary.portraitUrl])
+        #expect(await harness.portraits.data(for: profile.summary.id) == portrait)
     }
 }

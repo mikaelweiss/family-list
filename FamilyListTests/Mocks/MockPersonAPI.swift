@@ -12,6 +12,9 @@ import Foundation
 final class MockPersonAPI: PersonAPI, @unchecked Sendable {
     private let lock = NSLock()
     private var storedPersonsResult: Result<PersonListResponse, AppError> = .failure(.network(statusCode: nil))
+    private var storedProfileResults = [String: Result<PersonProfileRecord, AppError>]()
+    private var storedProfileResult: Result<PersonProfileRecord, AppError> = .failure(.network(statusCode: 404))
+    private var storedFetchedProfileIDs = [String]()
     private var storedPortraitResults = [String: Result<Data, AppError>]()
     private var storedPortraitResult: Result<Data, AppError> = .success(Data())
     private var storedFetchPersonsCallCount = 0
@@ -20,6 +23,20 @@ final class MockPersonAPI: PersonAPI, @unchecked Sendable {
     var personsResult: Result<PersonListResponse, AppError> {
         get { lock.withLock { storedPersonsResult } }
         set { lock.withLock { storedPersonsResult = newValue } }
+    }
+
+    var profileResults: [String: Result<PersonProfileRecord, AppError>] {
+        get { lock.withLock { storedProfileResults } }
+        set { lock.withLock { storedProfileResults = newValue } }
+    }
+
+    var profileResult: Result<PersonProfileRecord, AppError> {
+        get { lock.withLock { storedProfileResult } }
+        set { lock.withLock { storedProfileResult = newValue } }
+    }
+
+    var fetchedProfileIDs: [String] {
+        lock.withLock { storedFetchedProfileIDs }
     }
 
     var portraitResults: [String: Result<Data, AppError>] {
@@ -50,6 +67,14 @@ final class MockPersonAPI: PersonAPI, @unchecked Sendable {
         let result = lock.withLock {
             storedFetchPersonsCallCount += 1
             return storedPersonsResult
+        }
+        return try result.get()
+    }
+
+    func fetchProfile(id: String) async throws(AppError) -> PersonProfileRecord {
+        let result = lock.withLock {
+            storedFetchedProfileIDs.append(id)
+            return storedProfileResults[id] ?? storedProfileResult
         }
         return try result.get()
     }

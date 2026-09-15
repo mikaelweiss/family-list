@@ -32,9 +32,17 @@ extension FamilyListSchemaV1 {
         var birth: LifeEvent
         var death: LifeEvent?
         var portraitPath: String
+        var occupation: String?
+        var biography: String?
+        var relatives: [Relative]
+        var sources: [Source]
 
         var displayName: String {
             [givenName, surname].filter { !$0.isEmpty }.joined(separator: " ")
+        }
+
+        var hasProfile: Bool {
+            biography != nil
         }
 
         init(
@@ -45,7 +53,11 @@ extension FamilyListSchemaV1 {
             living: Bool,
             birth: LifeEvent,
             death: LifeEvent?,
-            portraitPath: String
+            portraitPath: String,
+            occupation: String? = nil,
+            biography: String? = nil,
+            relatives: [Relative] = [],
+            sources: [Source] = []
         ) {
             self.id = id
             self.givenName = givenName
@@ -55,6 +67,10 @@ extension FamilyListSchemaV1 {
             self.birth = birth
             self.death = death
             self.portraitPath = portraitPath
+            self.occupation = occupation
+            self.biography = biography
+            self.relatives = relatives
+            self.sources = sources
         }
     }
 }

@@ -16,6 +16,10 @@ struct PersonRecordTests {
         try JSONDecoder().decode(PersonListResponse.self, from: Fixtures.data(named: "persons"))
     }
 
+    private func decodeProfile() throws -> PersonProfileRecord {
+        try JSONDecoder().decode(PersonProfileRecord.self, from: Fixtures.data(named: "person"))
+    }
+
     @Test("The list fixture decodes to as many persons as its count field claims")
     func listDecodesToTheCountItReports() throws {
         let response = try decodeList()
@@ -92,5 +96,46 @@ struct PersonRecordTests {
         #expect(person.id == "L4RX-9FT")
         #expect(person.surname == "Lindqvist")
         #expect(person.death == nil)
+    }
+
+    @Test("The single person fixture decodes as a profile with its occupation, biography, relatives and sources")
+    func singlePersonFixtureDecodesAsAProfile() throws {
+        let profile = try decodeProfile()
+
+        let response = try decodeList()
+        let firstInList = try #require(response.persons.first)
+
+        #expect(profile.summary.id == firstInList.id)
+        #expect(profile.occupation == nil)
+        #expect(profile.biography.hasPrefix("Married Bartholomew Whitcomb"))
+        #expect(profile.relatives.count == 2)
+        #expect(profile.relatives.map(\.id) == ["T6HV-2CZ", "M2KD-7QP"])
+        #expect(profile.relatives.map(\.relationship) == [.spouse, .son])
+        #expect(profile.sources.isEmpty)
+    }
+
+    @Test("Building a person from a profile marks it as having a profile and copies every profile field")
+    func buildingAPersonFromAProfileCopiesEveryProfileField() throws {
+        let profile = try decodeProfile()
+
+        let person = Person(profile: profile)
+
+        #expect(person.hasProfile)
+        #expect(person.id == profile.summary.id)
+        #expect(person.occupation == profile.occupation)
+        #expect(person.biography == profile.biography)
+        #expect(person.relatives.map(\.id) == profile.relatives.map(\.id))
+        #expect(person.relatives.first?.displayName == "Bartholomew Whitcomb")
+        #expect(person.sources.count == profile.sources.count)
+    }
+
+    @Test("A relative whose relationship is not one this app knows fails to decode")
+    func anUnrecognisedRelationshipFailsToDecode() throws {
+        let fixture = try #require(String(bytes: Fixtures.data(named: "person"), encoding: .utf8))
+        let altered = Data(fixture.replacingOccurrences(of: "spouse", with: "cousin").utf8)
+
+        #expect(throws: (any Error).self) {
+            try JSONDecoder().decode(PersonProfileRecord.self, from: altered)
+        }
     }
 }

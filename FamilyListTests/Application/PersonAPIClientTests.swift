@@ -56,6 +56,24 @@ struct PersonAPIClientTests {
         #expect(response.persons.count == 16)
     }
 
+    @Test("fetchProfile requests the person file under the base URL and decodes the fixture")
+    func fetchProfileRequestsThePersonFileAndDecodesTheFixture() async throws {
+        let baseURL = try #require(URL(string: "https://example.test"))
+        let recorder = RequestRecorder()
+        let fixture = try Fixtures.data(named: "person")
+        let client = PersonAPIClient(baseURL: baseURL) { request in
+            recorder.record(request)
+            let http = try httpResponse(for: request, status: 200)
+            return (fixture, http)
+        }
+
+        let profile = try await client.fetchProfile(id: "R9PJ-5MX")
+
+        #expect(recorder.lastURLString == "https://example.test/persons/R9PJ-5MX.json")
+        #expect(profile.summary.id == "R9PJ-5MX")
+        #expect(profile.relatives.count == 2)
+    }
+
     @Test("fetchPortrait resolves the relative path against the base URL and returns the bytes unchanged")
     func fetchPortraitResolvesTheRelativePathAgainstTheBaseURL() async throws {
         let baseURL = try #require(URL(string: "https://example.test"))

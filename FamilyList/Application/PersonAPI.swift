@@ -10,6 +10,7 @@ import Foundation
 
 protocol PersonAPI: Sendable {
     func fetchPersons() async throws(AppError) -> PersonListResponse
+    func fetchProfile(id: String) async throws(AppError) -> PersonProfileRecord
     func fetchPortrait(path: String) async throws(AppError) -> Data
 }
 
@@ -36,18 +37,25 @@ struct PersonAPIClient: PersonAPI {
     }
 
     func fetchPersons() async throws(AppError) -> PersonListResponse {
-        let url = baseURL.appending(path: "persons.json")
-        let data = try await load(from: url)
-        do {
-            return try JSONDecoder().decode(PersonListResponse.self, from: data)
-        } catch {
-            Log.network.error("Decoding \(url.absoluteString) failed: \(error.localizedDescription)")
-            throw AppError.decoding
-        }
+        try await fetch(PersonListResponse.self, from: baseURL.appending(path: "persons.json"))
+    }
+
+    func fetchProfile(id: String) async throws(AppError) -> PersonProfileRecord {
+        try await fetch(PersonProfileRecord.self, from: baseURL.appending(path: "persons/\(id).json"))
     }
 
     func fetchPortrait(path: String) async throws(AppError) -> Data {
         try await load(from: baseURL.appending(path: path))
+    }
+
+    private func fetch<Value: Decodable>(_ type: Value.Type, from url: URL) async throws(AppError) -> Value {
+        let data = try await load(from: url)
+        do {
+            return try JSONDecoder().decode(type, from: data)
+        } catch {
+            Log.network.error("Decoding \(url.absoluteString) failed: \(error.localizedDescription)")
+            throw AppError.decoding
+        }
     }
 
     private func load(from url: URL) async throws(AppError) -> Data {

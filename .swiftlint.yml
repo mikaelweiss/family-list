@@ -105,6 +105,22 @@ nesting:
     warning: 3
     error: 5
 
+# Matches swiftformat's default modifier order, so the two tools agree
+modifier_order:
+  preferred_modifier_order:
+    - override
+    - acl
+    - setterACL
+    - final
+    - dynamic
+    - required
+    - convenience
+    - isolation
+    - lazy
+    - owned
+    - typeMethods
+    - mutators
+
 number_separator:
   minimum_length: 5
 
