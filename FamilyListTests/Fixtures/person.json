@@ -1,0 +1,46 @@
+{
+  "id": "R9PJ-5MX",
+  "name": {
+    "given": "Hannah",
+    "surname": "Ainsley"
+  },
+  "sex": "female",
+  "living": false,
+  "birth": {
+    "date": "about 1814",
+    "year": 1814,
+    "place": "Whitby, Yorkshire, England"
+  },
+  "death": {
+    "date": "29 September 1888",
+    "year": 1888,
+    "place": "Lancaster, Lancaster, Pennsylvania, United States"
+  },
+  "portraitUrl": "portraits/R9PJ-5MX.jpg",
+  "occupation": null,
+  "biography": "Married Bartholomew Whitcomb at St Mary's, Whitby. Bore nine children, of whom four survived to adulthood.",
+  "relatives": [
+    {
+      "id": "T6HV-2CZ",
+      "relationship": "spouse",
+      "name": {
+        "given": "Bartholomew",
+        "surname": "Whitcomb"
+      },
+      "birthYear": 1810,
+      "deathYear": 1877
+    },
+    {
+      "id": "M2KD-7QP",
+      "relationship": "son",
+      "name": {
+        "given": "Amos",
+        "surname": "Whitcomb"
+      },
+      "birthYear": 1838,
+      "deathYear": 1903
+    }
+  ],
+  "sources": [],
+  "lastModified": "2026-08-14T09:21:00Z"
+}
