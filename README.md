@@ -28,7 +28,7 @@ Structural decisions are recorded in `docs/adr/`.
 
 ### Which store, and how the app talks to it
 
-I went with SwiftData. It's built in, I get a real schema and predicates, and `@Query` means the views update after a save without me wiring anything up. All the writes go through one `ModelActor` that runs on a background context. It fetches the list, upserts by id, deletes anything the response doesn't have anymore, and saves once. The views just read with `@Query`.
+I went with SwiftData. It's built in, I get a real schema and predicates, and `@Query` means the views update after a save without me wiring anything up. All the writes go through one `ModelActor` that runs on a background context. It fetches the list, upserts by id, deletes anything the response doesn't have anymore, and saves once. The views just read with `@Query`. I would go with GRDB if I had more time. Since I haven't used GRDB before, I'd have to learn it.
 
 ### If the list were 100,000 people
 
@@ -93,7 +93,8 @@ None. The dev tools (xcodegen, swiftlint, swiftformat, xcbeautify) are optional 
 
 - Make the UI prettier
 - Get rid of `@Query`. Fetching should happen through the ViewModel. Takes more time to set up, but better final result. By using `@Query` you're locked in to the limitations it has
-- Performance improvements
+- Performance improvements - cursor, GRDB.
+- Switch to GRDB. SwiftData has caused me many a headache. See: [SwiftData](https://vault.mikaelweiss.dev/developer/learnings/swift-data/)
 - Spend more time verifying tests are focused and helpful
 - Personal preference: Given: Click Person A, Click Relative (Person B), Click Person A; Current: Navigate forward to Person A; My preference: Navigate back to Person A instead of adding to the stack.
 - Organize Applications folder better
