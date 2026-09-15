@@ -11,6 +11,7 @@
 		1FFE0CEB229F58F32435B5C0 /* AppError.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC2D415CEF986248F23CA191 /* AppError.swift */; };
 		38064D3BF92D376AAA39EA4E /* MockPersonAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 974CFD88290522EEDD720E7B /* MockPersonAPI.swift */; };
 		3D3C63B561ECA40205B5BC19 /* PersonRecordTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9D9F57F72D0E987C7189D1A /* PersonRecordTests.swift */; };
+		60B0C7027A4DF303F0F11D37 /* PortraitStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CD8CAC6D66432149C41CDD4 /* PortraitStore.swift */; };
 		780EBFC23F91BE71D9F204D7 /* PersonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3A7A86C6D73D26A7E101A00 /* PersonTests.swift */; };
 		7AE01B65EA7EB9E7C6CC28C1 /* PersonAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D75FE86F50CEDEBE6F2AFEA /* PersonAPI.swift */; };
 		82F6F6B46CF52DF5B46ADFB1 /* person.json in Resources */ = {isa = PBXBuildFile; fileRef = 161F72FE05F9CE3103A817DE /* person.json */; };
@@ -19,6 +20,7 @@
 		D01D7A484BE43FCFFA93A798 /* Person.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC2C3B029EC3011238F2DB31 /* Person.swift */; };
 		D58CE9113D4A4BF72166B51E /* Fixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED1328AE7CE09FAABD456F30 /* Fixtures.swift */; };
 		D6B1B267E19ED839BC375142 /* PersonRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58CA982C23288BF15A5DAEAE /* PersonRecord.swift */; };
+		DAA5031EC83E24B458480F74 /* PortraitStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 808124F45568DDA00F6FAE5F /* PortraitStoreTests.swift */; };
 		DD822105FA876B32A45DDDF9 /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFC48FF9AF5BC00B73F94B92 /* Log.swift */; };
 		EA9A9A5D381D65901234F66C /* persons.json in Resources */ = {isa = PBXBuildFile; fileRef = EBBA602575F56CB2472EFB1F /* persons.json */; };
 		F52A6A9A854AFCD506559246 /* PersonAPIClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E3A9D3B482CC160A557209 /* PersonAPIClientTests.swift */; };
@@ -40,7 +42,9 @@
 		51A111352E4E7A48DB83FA1B /* FamilyList.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FamilyList.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		58CA982C23288BF15A5DAEAE /* PersonRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonRecord.swift; sourceTree = "<group>"; };
 		7E6F21213AF160454B278813 /* PersonFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonFixtures.swift; sourceTree = "<group>"; };
+		808124F45568DDA00F6FAE5F /* PortraitStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortraitStoreTests.swift; sourceTree = "<group>"; };
 		8A0614021C6A1BAC030322A8 /* FamilyListApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyListApp.swift; sourceTree = "<group>"; };
+		8CD8CAC6D66432149C41CDD4 /* PortraitStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortraitStore.swift; sourceTree = "<group>"; };
 		974CFD88290522EEDD720E7B /* MockPersonAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockPersonAPI.swift; sourceTree = "<group>"; };
 		9D75FE86F50CEDEBE6F2AFEA /* PersonAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonAPI.swift; sourceTree = "<group>"; };
 		AC2C3B029EC3011238F2DB31 /* Person.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Person.swift; sourceTree = "<group>"; };
@@ -124,6 +128,7 @@
 			children = (
 				C8E3A9D3B482CC160A557209 /* PersonAPIClientTests.swift */,
 				D9D9F57F72D0E987C7189D1A /* PersonRecordTests.swift */,
+				808124F45568DDA00F6FAE5F /* PortraitStoreTests.swift */,
 			);
 			path = Application;
 			sourceTree = "<group>";
@@ -135,6 +140,7 @@
 				DFC48FF9AF5BC00B73F94B92 /* Log.swift */,
 				9D75FE86F50CEDEBE6F2AFEA /* PersonAPI.swift */,
 				58CA982C23288BF15A5DAEAE /* PersonRecord.swift */,
+				8CD8CAC6D66432149C41CDD4 /* PortraitStore.swift */,
 			);
 			path = Application;
 			sourceTree = "<group>";
@@ -250,6 +256,7 @@
 				D01D7A484BE43FCFFA93A798 /* Person.swift in Sources */,
 				7AE01B65EA7EB9E7C6CC28C1 /* PersonAPI.swift in Sources */,
 				D6B1B267E19ED839BC375142 /* PersonRecord.swift in Sources */,
+				60B0C7027A4DF303F0F11D37 /* PortraitStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -263,6 +270,7 @@
 				1B8ADF6CC6EABFE2A38FA371 /* PersonFixtures.swift in Sources */,
 				3D3C63B561ECA40205B5BC19 /* PersonRecordTests.swift in Sources */,
 				780EBFC23F91BE71D9F204D7 /* PersonTests.swift in Sources */,
+				DAA5031EC83E24B458480F74 /* PortraitStoreTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
