@@ -1,0 +1,166 @@
+# SwiftLint Configuration for Family List iOS App
+# Template SwiftLint file I've made in the past that I like
+# Just my personal preferences here
+
+# Paths to include during linting
+included:
+  - FamilyList
+  - FamilyListTests
+
+# Paths to ignore during linting
+excluded:
+  - FamilyList/Preview Content
+  - FamilyList.xcodeproj
+
+# Rules to disable
+disabled_rules:
+  - trailing_whitespace # Handled by swiftformat
+  - line_length # We'll use a custom configuration
+
+# Rules to enable (opt-in rules)
+opt_in_rules:
+  - array_init
+  - attributes
+  - closure_end_indentation
+  - closure_spacing
+  - collection_alignment
+  - contains_over_filter_count
+  - contains_over_filter_is_empty
+  - contains_over_first_not_nil
+  - contains_over_range_nil_comparison
+  - discouraged_object_literal
+  - empty_collection_literal
+  - empty_count
+  - empty_string
+  - enum_case_associated_values_count
+  - explicit_init
+  - extension_access_modifier
+  - fallthrough
+  - fatal_error_message
+  - file_header
+  - first_where
+  - flatmap_over_map_reduce
+  - identical_operands
+  - joined_default_parameter
+  - last_where
+  - legacy_random
+  - literal_expression_end_indentation
+  - lower_acl_than_parent
+  - modifier_order
+  - nslocalizedstring_key
+  - number_separator
+  - object_literal
+  - operator_usage_whitespace
+  - overridden_super_call
+  - override_in_extension
+  - pattern_matching_keywords
+  - prefer_self_type_over_type_of_self
+  - prefer_zero_over_explicit_init
+  - prohibited_super_call
+  - reduce_into
+  - redundant_nil_coalescing
+  - redundant_type_annotation
+  - sorted_first_last
+  - static_operator
+  - strong_iboutlet
+  - toggle_bool
+  - unavailable_function
+  - unneeded_parentheses_in_closure_argument
+  - unowned_variable_capture
+  - untyped_error_in_catch
+  - vertical_parameter_alignment_on_call
+  - vertical_whitespace_closing_braces
+  - vertical_whitespace_opening_braces
+  - yoda_condition
+
+# Custom rule configurations
+line_length:
+  warning: 120
+  error: 150
+  ignores_urls: true
+  ignores_function_declarations: true
+  ignores_comments: true
+
+function_body_length:
+  warning: 50
+  error: 100
+
+function_parameter_count:
+  warning: 5
+  error: 8
+
+type_body_length:
+  warning: 300
+  error: 500
+
+file_length:
+  warning: 500
+  error: 1000
+
+cyclomatic_complexity:
+  warning: 10
+  error: 20
+
+nesting:
+  type_level:
+    warning: 3
+    error: 5
+  statement_level:
+    warning: 5
+    error: 10
+
+identifier_name:
+  min_length:
+    warning: 2
+    error: 1
+  max_length:
+    warning: 40
+    error: 60
+  excluded:
+    - id
+    - x
+    - y
+    - z
+    - i
+    - j
+    - k
+
+type_name:
+  min_length:
+    warning: 3
+    error: 2
+  max_length:
+    warning: 40
+    error: 50
+
+# Custom rules for SwiftUI and iOS development
+custom_rules:
+  # Prefer @Observable over ObservableObject
+  observable_over_observable_object:
+    name: "Use @Observable instead of ObservableObject"
+    regex: "ObservableObject"
+    message: "Use @Observable instead of ObservableObject for better performance"
+    severity: warning
+
+  # Ensure accessibility labels on images
+  image_accessibility:
+    name: "Images should have accessibility labels"
+    regex: "Image\\([^)]*\\)(?!\\s*\\.accessibilityLabel)"
+    message: "Add .accessibilityLabel() to images for better accessibility"
+    severity: warning
+
+  # Prefer concise variable declarations
+  redundant_type_declaration:
+    name: "Avoid redundant type declarations"
+    regex: "var\\s+\\w+:\\s*\\[\\w+\\]\\s*=\\s*\\[\\]"
+    message: "Use 'var name = [Type]()' instead of 'var name: [Type] = []'"
+    severity: warning
+
+# Reporter configuration
+reporter: "xcode"
+
+# Analyzer rules (requires SwiftLint 0.50.0+)
+analyzer_rules:
+  - explicit_self
+  - unused_declaration
+  - unused_import

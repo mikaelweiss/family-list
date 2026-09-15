@@ -1,0 +1,75 @@
+# Swift / iOS Development
+# A lot of this is brought over from a template I've made when starting new iOS projects
+# Not all of it is used in this repo, but doesn't hurt to have for later just in case 😉
+
+## Build generated
+build/
+DerivedData/
+*.build/
+
+## Swift Package Manager
+.swiftpm/
+.build/
+Packages/
+Package.resolved
+xcuserdata/
+
+## Xcode
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.pbxuser
+!default.pbxuser
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+## Testing
+*.gcda
+*.gcno
+timeline.xctimeline
+playground.xcworkspace
+
+## CocoaPods
+Pods/
+
+## Secrets & Environment
+.env*
+!.env.example
+*.env.local
+*.secret
+secrets/
+*.pem
+*.p12
+*.mobileprovision
+
+## OS Files
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+*.swo
+
+## IDEs
+.vscode/
+.idea/
+*.sublime-*
+
+## Logs
+*.log
+logs/
+
+## Coverage
+*.profdata
+*.profraw
+coverage/
+.coverage
+
+## Temporary
+temp/
+tmp/
+credentials.plist
