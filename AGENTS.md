@@ -12,6 +12,8 @@ Three folders under `FamilyList/`:
 - **`Domain/`** - SwiftData models.
 - **`Presentation/`** - views and view models.
 
+`docs/adr/` holds short, dated, immutable records of why a structural decision was made, so it is not relitigated. Write one only for a decision of that weight, and never edit an existing record.
+
 ## Swift Conventions
 
 - SwiftUI for all UI. `@Observable` for observable state, not `ObservableObject`/`StateObject`
