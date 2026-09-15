@@ -29,7 +29,7 @@ struct PersonListView: View {
             .alert(
                 isPresented: Binding(get: { viewModel.error != nil }, set: { if !$0 { viewModel.error = nil } }),
                 error: viewModel.error
-            ) { _ in
+            ) {
                 Button("OK") {}
             }
         }

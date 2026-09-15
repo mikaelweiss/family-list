@@ -9,15 +9,17 @@
 import Foundation
 import SwiftData
 
-@ModelActor
-actor PersonStore {
+/// The dependencies are injected, so the actor conforms to ModelActor by hand: the macro writes an initializer that
+/// takes the container alone and leaves them unset.
+actor PersonStore: ModelActor {
+    nonisolated let modelContainer: ModelContainer
+    nonisolated let modelExecutor: any ModelExecutor
     private let api: PersonAPI
     private let portraits: PortraitStore
 
     init(modelContainer: ModelContainer, api: PersonAPI, portraits: PortraitStore) {
-        let modelContext = ModelContext(modelContainer)
-        modelExecutor = DefaultSerialModelExecutor(modelContext: modelContext)
         self.modelContainer = modelContainer
+        modelExecutor = DefaultSerialModelExecutor(modelContext: ModelContext(modelContainer))
         self.api = api
         self.portraits = portraits
     }
