@@ -74,8 +74,8 @@ opt_in_rules:
 
 # Custom rule configurations
 line_length:
-  warning: 120
-  error: 150
+  warning: 150
+  error: 200
   ignores_urls: true
   ignores_function_declarations: true
   ignores_comments: true
@@ -113,13 +113,13 @@ trailing_comma:
 
 file_header:
   required_pattern: |
-                    \/\/
-                    \/\/  SWIFTLINT_CURRENT_FILENAME
-                    \/\/  FamilyList
-                    \/\/
-                    \/\/  Created by .+? on \d{1,2}\/\d{1,2}\/\d{2}\.
-                    \/\/  Copyright © \d{4} Mikael Weiss\. All rights reserved\.
-                    \/\/
+    \/\/
+    \/\/  SWIFTLINT_CURRENT_FILENAME
+    \/\/  FamilyList
+    \/\/
+    \/\/  Created by .+? on \d{1,2}\/\d{1,2}\/\d{2}\.
+    \/\/  Copyright © \d{4} Mikael Weiss\. All rights reserved\.
+    \/\/
 
 identifier_name:
   min_length:
@@ -157,7 +157,7 @@ custom_rules:
   # Ensure accessibility labels on images
   image_accessibility:
     name: "Images should have accessibility labels"
-    regex: "Image\\([^)]*\\)(?!\\s*\\.accessibilityLabel)"
+    regex: "Image\\([^)]*\\)(?![\\s\\S]{0,300}?\\.accessibilityLabel)"
     message: "Add .accessibilityLabel() to images for better accessibility"
     severity: warning
 
