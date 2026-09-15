@@ -16,7 +16,7 @@ final class PersonListViewModel {
     private(set) var isRefreshing = false
     var error: AppError?
 
-    private let store: PersonStore
+    let store: PersonStore
 
     init(store: PersonStore) {
         self.store = store

@@ -18,7 +18,7 @@ struct PersonRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(person.displayName)
                     .font(.body)
-                Text(lifespan)
+                Text(Lifespan.text(birthYear: person.birth.year, deathYear: person.death?.year))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 Text(person.birth.place)
@@ -28,10 +28,5 @@ struct PersonRow: View {
                     .truncationMode(.tail)
             }
         }
-    }
-
-    private var lifespan: String {
-        guard let death = person.death else { return "Born \(person.birth.year)" }
-        return "\(person.birth.year) to \(death.year)"
     }
 }

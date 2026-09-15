@@ -19,9 +19,14 @@ struct PersonListView: View {
         @Bindable var viewModel = viewModel
         NavigationStack {
             List(viewModel.filtered(people)) { person in
-                PersonRow(person: person, refreshing: viewModel.isRefreshing)
+                NavigationLink(value: person.id) {
+                    PersonRow(person: person, refreshing: viewModel.isRefreshing)
+                }
             }
             .navigationTitle("Family")
+            .navigationDestination(for: String.self) { id in
+                PersonProfileView(id: id, store: viewModel.store)
+            }
             .searchable(text: $viewModel.searchText)
             .refreshable { await viewModel.refresh() }
             .task { await viewModel.refresh() }

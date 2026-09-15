@@ -34,7 +34,34 @@ extension ModelContainer {
                 living: false,
                 birth: LifeEvent(date: "about 1814", year: 1814, place: "Whitby, Yorkshire, England"),
                 death: LifeEvent(date: "29 September 1888", year: 1888, place: "Lancaster, Pennsylvania, United States"),
-                portraitPath: "portraits/R9PJ-5MX.jpg"
+                portraitPath: "portraits/R9PJ-5MX.jpg",
+                occupation: "Milliner",
+                biography: "Married Bartholomew Whitcomb at St Mary's, Whitby. "
+                    + "Bore nine children, of whom four survived to adulthood.",
+                relatives: [
+                    Relative(
+                        id: "K7LF-4DW",
+                        relationship: .spouse,
+                        givenName: "Rosalie",
+                        surname: "Beauchemin",
+                        birthYear: 1819,
+                        deathYear: 1891
+                    ),
+                    Relative(
+                        id: "P3BN-5XC",
+                        relationship: .daughter,
+                        givenName: "Ingrid",
+                        surname: "Lindqvist",
+                        birthYear: 1931,
+                        deathYear: nil
+                    ),
+                ],
+                sources: [
+                    Source(
+                        title: "Parish register, St Mary's, Whitby",
+                        citation: "Yorkshire Parish Registers, 1538 to 1900, page 214, entry 7."
+                    ),
+                ]
             ),
             Person(
                 id: "K7LF-4DW",
