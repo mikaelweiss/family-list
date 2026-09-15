@@ -21,6 +21,11 @@ struct PersonRow: View {
                 Text(lifespan)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+                Text(person.birth.place)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
             }
         }
     }
