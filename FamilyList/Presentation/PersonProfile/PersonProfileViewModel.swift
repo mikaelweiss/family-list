@@ -30,7 +30,7 @@ final class PersonProfileViewModel {
             try await store.loadProfile(id: id)
             error = nil
         } catch {
-            Log.view.error("Loading the profile for \(id) failed: \(error.localizedDescription)")
+            Log.view.error("Loading the profile for \(self.id) failed: \(error.localizedDescription)")
             self.error = error
         }
     }
